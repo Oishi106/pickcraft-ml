@@ -23,7 +23,7 @@ Following the course rule (`modelname_studentID`), each member owns a dedicated 
 | Member | Student ID | GitHub | Branch | Assigned Responsibility |
 | :--- | :--- | :--- | :--- | :--- |
 | Mahamuda Afroz | `0112330106` | `@Oishi106` | `logreg_0112330106` | Preprocessing, Legal-Pick Masking, **Logistic Regression** |
-| Md. Rejwan | `0112330133` | `@AEGON34` | `mlp_0112330133` | **Neural Network (MLP)**, Evaluation Suite, Streamlit Demo UI |
+| Md. Rejwan (Team Lead) | `0112330133` | `@AEGON34` | `mlp_0112330133` | **Neural Network (MLP)**, Evaluation Suite, Streamlit Demo UI |
 | Nusrat Ahmed Meem | `0112330259` | `@nmeem2330259-maker` | `randomforest_0112330259` | **Random Forest**, Hyperparameter Tuning & Feature Analysis |
 | Md. Nizam Uddin Sakil | `011221099` | `@nizam70-ns` | `knn_011221099` | **K-Nearest Neighbors (KNN)**, EDA & Error Analysis |
 

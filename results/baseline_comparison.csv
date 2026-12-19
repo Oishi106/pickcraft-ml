@@ -1,0 +1,5 @@
+model,top1_accuracy,top3_accuracy,top5_accuracy,precision_macro,recall_macro,f1_macro,precision_weighted,recall_weighted,f1_weighted,raw_top1_accuracy,raw_top5_accuracy,raw_illegal_top1_rate,train_time_sec,infer_time_sec,owner,branch
+Logistic Regression,0.204,0.4198,0.5562,0.1755,0.148,0.1491,0.1974,0.204,0.1914,0.2034,0.5537,0.0032,56.66,0.06,Mahamuda Afroz (0112330106),logreg_0112330106
+Random Forest,0.1744,0.3496,0.4611,0.1663,0.1018,0.1005,0.1856,0.1744,0.1487,0.161,0.4141,0.1221,24.54,1.81,Nusrat Ahmed Meem (0112330259),randomforest_0112330259
+KNN,0.1386,0.2872,0.3823,0.1059,0.0941,0.0922,0.1324,0.1386,0.1288,0.1222,0.3343,0.1743,0.04,26.93,Md. Nizam Uddin Sakil (011221099),knn_011221099
+MLP Neural Network,0.2074,0.4265,0.5651,0.1724,0.1464,0.1465,0.2064,0.2074,0.1955,0.2044,0.5541,0.0166,26.14,0.11,Md. Rejwan (0112330133),mlp_0112330133
