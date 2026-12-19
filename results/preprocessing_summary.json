@@ -1,0 +1,13 @@
+{
+  "total_samples": 98170,
+  "num_features": 401,
+  "num_heroes": 133,
+  "english_mapped_heroes": 111,
+  "train_samples": 78730,
+  "test_samples": 19440,
+  "train_unique_match_ids": 2056,
+  "test_unique_match_ids": 514,
+  "match_id_overlap": 0,
+  "train_unique_classes": 132,
+  "test_unique_classes": 130
+}

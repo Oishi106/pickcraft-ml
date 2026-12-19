@@ -1,0 +1,189 @@
+{
+  "draft_actions_rows": 184441,
+  "draft_actions_columns": [
+    "battle_id",
+    "ord",
+    "camp",
+    "side",
+    "action",
+    "hero",
+    "hero_id",
+    "pos"
+  ],
+  "draft_actions_nulls": {
+    "battle_id": 0,
+    "ord": 0,
+    "camp": 0,
+    "side": 0,
+    "action": 0,
+    "hero": 0,
+    "hero_id": 0,
+    "pos": 0
+  },
+  "draft_actions_duplicates": 0,
+  "action_value_counts": {
+    "pick": 98732,
+    "ban": 85709
+  },
+  "side_value_counts": {
+    "blue": 92223,
+    "red": 92218
+  },
+  "unique_battles_in_drafts": 9881,
+  "battles_rows": 11141,
+  "battles_unique_battle_id": 11141,
+  "battles_unique_match_id": 2887,
+  "battles_complete_counts": {
+    "1": 9817,
+    "0": 1324
+  },
+  "battles_year_counts": {
+    "2019": 1199,
+    "2020": 1332,
+    "2021": 1526,
+    "2022": 1205,
+    "2023": 1255,
+    "2024": 1595,
+    "2025": 1547,
+    "2026": 1482
+  },
+  "battles_league_type_counts": {
+    "kpl": 10115,
+    "world_champion_cup": 608,
+    "winter_champion_cup": 418
+  },
+  "battles_match_id_nulls": 0,
+  "picks_per_battle_distribution": {
+    "5": 3,
+    "6": 2,
+    "7": 11,
+    "8": 9,
+    "9": 4,
+    "10": 9852
+  },
+  "bans_per_battle_distribution": {
+    "4": 4,
+    "7": 23,
+    "8": 6365,
+    "9": 8,
+    "10": 3454
+  },
+  "kpl_draft_unique_heroes": 133,
+  "kpl_heroes_json_count": 133,
+  "ikl_hero_list_count": 113,
+  "hero_id_overlap_kpl_ikl": 111,
+  "hero_ids_only_in_kpl": [
+    136,
+    138,
+    144,
+    151,
+    186,
+    188,
+    194,
+    312,
+    509,
+    511,
+    515,
+    518,
+    525,
+    527,
+    529,
+    540,
+    544,
+    548,
+    549,
+    550,
+    583,
+    585
+  ],
+  "hero_ids_only_in_ikl": [
+    556,
+    646
+  ],
+  "kpl_only_hero_names": {
+    "136": "武则天",
+    "138": "王维",
+    "144": "程咬金",
+    "151": "孙权",
+    "186": "太乙真人",
+    "188": "大禹",
+    "194": "苏烈",
+    "312": "沈梦溪",
+    "509": "盾山",
+    "511": "猪八戒",
+    "515": "嫦娥",
+    "518": "马超",
+    "525": "鲁班大师",
+    "527": "蒙恬",
+    "529": "盘古",
+    "540": "金蝉",
+    "544": "赵怀真",
+    "548": "戈娅",
+    "549": "心魔六耳",
+    "550": "空空儿",
+    "583": "元流之子(刺客)",
+    "585": "元流之子(辅助)"
+  },
+  "sample_id_mapping_check": [
+    {
+      "hero_id": 533,
+      "english_name": "Agudo",
+      "kpl_zh_name": "阿古朵",
+      "role": "Jungler"
+    },
+    {
+      "hero_id": 545,
+      "english_name": "Alessio",
+      "kpl_zh_name": "莱西奥",
+      "role": "Farm_Lane"
+    },
+    {
+      "hero_id": 514,
+      "english_name": "Allain",
+      "kpl_zh_name": "亚连",
+      "role": "Clash_Lane"
+    },
+    {
+      "hero_id": 142,
+      "english_name": "Angela",
+      "kpl_zh_name": "安琪拉",
+      "role": "Mid_Lane"
+    },
+    {
+      "hero_id": 519,
+      "english_name": "Ao_Yin",
+      "kpl_zh_name": "敖隐",
+      "role": "Farm_Lane"
+    },
+    {
+      "hero_id": 116,
+      "english_name": "Arke",
+      "kpl_zh_name": "阿轲",
+      "role": "Jungler"
+    },
+    {
+      "hero_id": 199,
+      "english_name": "Arli",
+      "kpl_zh_name": "公孙离",
+      "role": "Farm_Lane"
+    },
+    {
+      "hero_id": 166,
+      "english_name": "Arthur",
+      "kpl_zh_name": "亚瑟",
+      "role": "Clash_Lane"
+    },
+    {
+      "hero_id": 556,
+      "english_name": "Ata",
+      "kpl_zh_name": "NOT_IN_KPL",
+      "role": "Clash_Lane"
+    },
+    {
+      "hero_id": 183,
+      "english_name": "Athena",
+      "kpl_zh_name": "雅典娜",
+      "role": "Jungler"
+    }
+  ]
+}

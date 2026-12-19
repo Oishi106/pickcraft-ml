@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated model artifacts (keep small CSVs/plots in results/)
+models/*.joblib
+models/*.pkl
+*.joblib
+*.pkl
+*.npz
+
+# Large processed datasets (reproducible via src/preprocess.py)
+data/processed/*.parquet
+data/processed/*.npy
+data/processed/*.csv

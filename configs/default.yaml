@@ -1,0 +1,22 @@
+# Default game-agnostic dataset configuration for PickCraft ML.
+# Swap this config file to adapt the exact same pipeline to another MOBA title
+# (e.g., League of Legends, Dota 2, Mobile Legends) without changing model code.
+
+project:
+  name: "PickCraft ML"
+  game: "Honor of Kings"
+  random_seed: 42
+
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  results_dir: "results"
+  models_dir: "models"
+  test_size: 0.20
+  # Split strictly by match ID to prevent draft-step data leakage
+  split_group_col: "match_id"
+
+draft:
+  picks_per_match: 10
+  # Optional filter for min hero appearances when building plots/confusion matrices
+  top_k_confusion_matrix: 15
