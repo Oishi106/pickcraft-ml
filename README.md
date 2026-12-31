@@ -79,15 +79,23 @@ pip install -r requirements.txt
 python src/audit_data.py
 python src/preprocess.py
 python src/run_baselines.py
+python src/tune_models.py
+python src/evaluate.py
+python src/improve_models.py
+python src/role_prediction.py
+python src/role_prediction_boost.py
 ```
 
-Run an individual model standalone:
+Run automated pipeline integrity tests:
 
 ```bash
-python src/models/logreg.py
-python src/models/random_forest.py
-python src/models/knn.py
-python src/models/mlp.py
+python tests/test_pipeline.py
+```
+
+Launch the interactive **Streamlit Live Draft Predictor**:
+
+```bash
+streamlit run src/app.py
 ```
 
 ---
@@ -98,33 +106,56 @@ python src/models/mlp.py
    Source: https://github.com/Fire-Phoenixs/kpl-bp-dataset  
    Used files: `draft-actions.csv` (184,441 rows, 0 duplicates), `battles.csv` (11,141 battles, 2,887 `match_id` series), `heroes.json` (133 unique heroes).
 2. **IKL Honor of Kings Pro Draft Pick Dataset (2025–2026)** — *AdiyatmaAdmaja (HoK-Virtual-Coach)*  
-   Source: https://github.com/AdiyatmaAdmaja/HoK-Virtual-Coach  
-   Used file: `hero_list.csv` (113 heroes; **111** matched KPL directly by `hero_id`, with the remaining 22 KPL-only heroes given romanized display labels).
+   GitHub: https://github.com/AdiyatmaAdmaja/HoK-Virtual-Coach  
+   Kaggle: https://www.kaggle.com/datasets/adiyatmaadmaja/ikl-honor-of-kings-draft-pick-dataset-2025-2026  
+   Used file: `hero_list.csv` (113 heroes; **111** matched KPL directly by `hero_id`, with 22 KPL-only heroes preserved using romanized display names).
 
 **Preprocessed Dataset Summary (Leak-Free Split):**
 - Complete 10-pick battles: **9,817** (**98,170** draft-pick snapshots)
-- Feature vector dimension: **`3 × 133 + 2 = 401`**
+- Base feature vector: **`3 × 133 + 2 = 401`** | Enriched context vector: **`435`** *(+step one-hot, verified role counts, year one-hot, ban context)*
 - Train split: **78,730** samples (**2,056** unique `match_id` series)
 - Test split: **19,440** samples (**514** unique `match_id` series)
 - **`match_id` overlap:** **0** (zero data leakage)
 
 ---
 
-## 7. Results & Analysis (Baseline — 40% Milestone)
+## 7. Results & Comparative Analysis
 
-All 4 models were evaluated on the exact same match-grouped test set (`19,440` states, `133` hero classes) using **Legal-Pick Masking**:
+### 7.1 Baseline Models (401 Features, Masked Legal Picks)
 
 | Model | Top-1 Acc | Top-3 Acc | Top-5 Acc | Macro F1 | Weighted F1 | Raw Illegal Top-1 | Train (s) | Infer (s) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **MLP Neural Network** | **0.2074** | **0.4265** | **0.5651** | 0.1465 | **0.1955** | 1.66% | 31.42 | 0.15 |
-| **Logistic Regression** | 0.2040 | 0.4198 | 0.5562 | **0.1491** | 0.1914 | **0.32%** | 56.20 | **0.08** |
-| **Random Forest** | 0.1744 | 0.3496 | 0.4611 | 0.1005 | 0.1487 | 12.21% | 22.37 | 3.16 |
-| **KNN (Cosine)** | 0.1386 | 0.2872 | 0.3823 | 0.0922 | 0.1288 | 17.43% | **0.03** | 31.92 |
+| **MLP Neural Network** | **0.2074** | **0.4265** | **0.5651** | 0.1465 | **0.1955** | 1.66% | 26.14 | 0.11 |
+| **Logistic Regression** | 0.2040 | 0.4198 | 0.5562 | **0.1491** | 0.1914 | **0.32%** | 56.66 | **0.06** |
+| **Random Forest** | 0.1744 | 0.3496 | 0.4611 | 0.1005 | 0.1487 | 12.21% | 24.54 | 1.81 |
+| **KNN (Cosine)** | 0.1386 | 0.2872 | 0.3823 | 0.0922 | 0.1288 | 17.43% | **0.04** | 26.93 |
 
-Key initial takeaways (random Top-5 baseline across 133 heroes ≈ 3.76%):
-- **Legal-Pick Masking is essential:** Without masking, KNN proposes an already banned/picked hero **17.43%** of the time and Random Forest **12.21%** of the time; masking reduces illegal predictions to **0.00%** across all models.
-- **MLP & Logistic Regression dominate high-dimensional sparse draft vectors**, capturing multi-hero context simultaneously while running inference in **< 0.2 seconds** for 19,440 test states.
-- Full hyperparameter tuning, confusion matrices, pick-step (1–10) error analysis, and interactive Streamlit demo are scheduled in Steps 6–8.
+### 7.2 Full Progression — Feature Engineering & Ensemble (Exact Same 19,440 Test Samples)
+
+| Stage / Model | Top-1 | Top-3 | Top-5 | Top-10 | Top-15 | Top-20 | Macro F1 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Random Uniform Baseline | 0.75% | 2.26% | 3.76% | 7.52% | 11.28% | 15.04% | — |
+| Most-Frequent Baseline (Masked) | 4.55% | 11.16% | 17.39% | 29.10% | 38.43% | 47.79% | 0.0021 |
+| Best Single Baseline (`401` feat MLP) | 20.74% | 42.65% | 56.51% | 75.62% | 85.32% | 90.61% | 0.1465 |
+| Enriched LogReg (`435` feat, `alpha=1.0`) | 21.90% | 45.25% | 59.23% | 78.27% | 87.76% | 92.60% | 0.1684 |
+| Enriched Random Forest (`435` feat) | 20.83% | 42.37% | 55.56% | 73.73% | 83.33% | 88.76% | 0.1373 |
+| **🏆 V2 Soft Ensemble (`435` feat) — Champion** | **23.49%** | **47.88%** | **62.24%** | **81.28%** | **89.70%** | 93.88% | **0.1731** |
+| V3 Super Ensemble (`+DraftRec` Prior) | 23.20% | 47.84% | 62.00% | 81.26% | 89.57% | **93.92%** | 0.1728 |
+
+### 7.3 Bonus Experiment — 5-Class Next-Role Prediction (Verified IKL Roles)
+
+| Model | Overall Top-1 | Late Pick (Steps 8–10) Top-1 | Overall Top-2 | Macro F1 |
+| :--- | :---: | :---: | :---: | :---: |
+| Random Forest (`440` feat) | 56.04% | 72.58% | 80.10% | 0.5451 |
+| Logistic Regression (`440` feat) | 54.46% | 74.93% | 79.41% | 0.5357 |
+| MLP (`256, 128`) | 57.17% | 75.77% | 81.36% | 0.5616 |
+| **🏆 5-Role Soft Ensemble** | **57.96%** | **76.56%** | **82.01%** | **0.5702** |
+
+### 7.4 Key Findings
+- **Legal-Pick Masking is critical:** Raw KNN picks illegal (already banned/picked) heroes **17.43%–19.48%** of the time and Random Forest **11.56%–12.21%**; masking reduces violations to **0.00%** across all models.
+- **Context features drive major gains:** Adding `pick_step` one-hot, verified role counts, and tournament era jumped Random Forest Top-5 by **+9.45%** (`46.11% → 55.56%`) and lifted our champion V2 Soft Ensemble to **62.24% Top-5** and **89.70% Top-15**.
+- **2024 meta shift captured empirically:** Model accuracy dips cleanly in **2024** (8-ban → 10-ban format change) and rebounds in 2025–2026 (`results/eval_year_accuracy.png`).
+- **Confusion matrices & error analysis:** Synergy-dependent supports like **Master Luban** reach **84%–91% recall** (`results/confusion_matrices/cm_all_4_models.png`), while role-equivalent supports (e.g., *Taiyi Zhenren* vs *Zhang Fei*) account for natural substitution errors.
 
 ---
 
