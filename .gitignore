@@ -29,3 +29,9 @@ models/*.pkl
 data/processed/*.parquet
 data/processed/*.npy
 data/processed/*.csv
+
+# Local team handoff packages & working guide exports (not part of source code)
+handoff_zips/
+*.docx
+PickCraft_ML_*.pdf
+
