@@ -1,0 +1,36 @@
+{
+  "n_features_before": 401,
+  "n_features_after": 435,
+  "added_features": "step_onehot(10) + verified_role_counts(15) + year_onehot(7) + bans_so_far(1) + is_10ban_era(1)",
+  "prev_best_mlp": {
+    "top1_accuracy": 0.2074,
+    "top3_accuracy": 0.4265,
+    "top5_accuracy": 0.5651,
+    "top10_accuracy": 0.7562,
+    "top15_accuracy": 0.8532,
+    "top20_accuracy": 0.9061
+  },
+  "new_best_ensemble": {
+    "top1_accuracy": 0.2349,
+    "top3_accuracy": 0.4788,
+    "top5_accuracy": 0.6224,
+    "top10_accuracy": 0.8128,
+    "top15_accuracy": 0.897,
+    "top20_accuracy": 0.9388
+  },
+  "gains": {
+    "top1_accuracy": 0.0275,
+    "top3_accuracy": 0.0523,
+    "top5_accuracy": 0.0573,
+    "top10_accuracy": 0.0566,
+    "top15_accuracy": 0.0438,
+    "top20_accuracy": 0.0327
+  },
+  "weights": {
+    "mlp2": 0.28,
+    "mlp3": 0.24,
+    "mlp1": 0.22,
+    "lr": 0.18,
+    "rf": 0.08
+  }
+}

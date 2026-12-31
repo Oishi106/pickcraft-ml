@@ -43,7 +43,7 @@ def scale_context(X: np.ndarray, scaler: StandardScaler | None = None):
 
 def train_and_evaluate(
     data: Dict[str, Any] | None = None,
-    C: float = 0.5,
+    alpha: float = 1.0,
     max_iter: int = 200,
     save_model: bool = True,
 ) -> Dict[str, Any]:
@@ -58,7 +58,7 @@ def train_and_evaluate(
     y_test = data["y_test"]
 
     model = LogisticRegression(
-        C=C,
+        alpha=alpha,
         solver="lbfgs",
         max_iter=max_iter,
         random_state=int(cfg["project"]["random_seed"]),
