@@ -1,0 +1,1207 @@
+{
+  "game": "Honor of Kings",
+  "num_heroes": 133,
+  "num_features": 401,
+  "english_mapped_heroes": 111,
+  "id_to_idx": {
+    "105": 0,
+    "106": 1,
+    "107": 2,
+    "108": 3,
+    "109": 4,
+    "110": 5,
+    "111": 6,
+    "112": 7,
+    "113": 8,
+    "114": 9,
+    "115": 10,
+    "116": 11,
+    "117": 12,
+    "118": 13,
+    "119": 14,
+    "120": 15,
+    "121": 16,
+    "123": 17,
+    "124": 18,
+    "125": 19,
+    "126": 20,
+    "127": 21,
+    "128": 22,
+    "129": 23,
+    "130": 24,
+    "131": 25,
+    "132": 26,
+    "133": 27,
+    "134": 28,
+    "135": 29,
+    "136": 30,
+    "137": 31,
+    "138": 32,
+    "139": 33,
+    "140": 34,
+    "141": 35,
+    "142": 36,
+    "144": 37,
+    "146": 38,
+    "148": 39,
+    "149": 40,
+    "150": 41,
+    "151": 42,
+    "152": 43,
+    "153": 44,
+    "154": 45,
+    "155": 46,
+    "156": 47,
+    "157": 48,
+    "159": 49,
+    "162": 50,
+    "163": 51,
+    "166": 52,
+    "167": 53,
+    "168": 54,
+    "169": 55,
+    "170": 56,
+    "171": 57,
+    "172": 58,
+    "173": 59,
+    "174": 60,
+    "175": 61,
+    "176": 62,
+    "177": 63,
+    "178": 64,
+    "179": 65,
+    "180": 66,
+    "182": 67,
+    "183": 68,
+    "184": 69,
+    "186": 70,
+    "187": 71,
+    "188": 72,
+    "189": 73,
+    "190": 74,
+    "191": 75,
+    "192": 76,
+    "193": 77,
+    "194": 78,
+    "195": 79,
+    "196": 80,
+    "197": 81,
+    "198": 82,
+    "199": 83,
+    "312": 84,
+    "501": 85,
+    "502": 86,
+    "503": 87,
+    "504": 88,
+    "505": 89,
+    "506": 90,
+    "507": 91,
+    "508": 92,
+    "509": 93,
+    "510": 94,
+    "511": 95,
+    "513": 96,
+    "514": 97,
+    "515": 98,
+    "517": 99,
+    "518": 100,
+    "519": 101,
+    "521": 102,
+    "522": 103,
+    "523": 104,
+    "524": 105,
+    "525": 106,
+    "527": 107,
+    "528": 108,
+    "529": 109,
+    "531": 110,
+    "533": 111,
+    "534": 112,
+    "536": 113,
+    "537": 114,
+    "538": 115,
+    "540": 116,
+    "542": 117,
+    "544": 118,
+    "545": 119,
+    "547": 120,
+    "548": 121,
+    "549": 122,
+    "550": 123,
+    "558": 124,
+    "563": 125,
+    "564": 126,
+    "577": 127,
+    "581": 128,
+    "582": 129,
+    "583": 130,
+    "584": 131,
+    "585": 132
+  },
+  "idx_to_hero": {
+    "0": {
+      "hero_id": 105,
+      "hero_name": "Lian Po",
+      "kpl_zh_name": "廉颇",
+      "role": "Clash Lane",
+      "hero_type": "Tank",
+      "source": "IKL"
+    },
+    "1": {
+      "hero_id": 106,
+      "hero_name": "Xiao Qiao",
+      "kpl_zh_name": "小乔",
+      "role": "Mid Lane",
+      "hero_type": "Mage",
+      "source": "IKL"
+    },
+    "2": {
+      "hero_id": 107,
+      "hero_name": "Zilong",
+      "kpl_zh_name": "赵云",
+      "role": "Jungler",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "3": {
+      "hero_id": 108,
+      "hero_name": "Mozi",
+      "kpl_zh_name": "墨子",
+      "role": "Mid Lane",
+      "hero_type": "Mage",
+      "source": "IKL"
+    },
+    "4": {
+      "hero_id": 109,
+      "hero_name": "Daji",
+      "kpl_zh_name": "妲己",
+      "role": "Mid Lane",
+      "hero_type": "Mage",
+      "source": "IKL"
+    },
+    "5": {
+      "hero_id": 110,
+      "hero_name": "Garuda",
+      "kpl_zh_name": "嬴政",
+      "role": "Mid Lane",
+      "hero_type": "Mage",
+      "source": "IKL"
+    },
+    "6": {
+      "hero_id": 111,
+      "hero_name": "Lady Sun",
+      "kpl_zh_name": "孙尚香",
+      "role": "Farm Lane",
+      "hero_type": "Marksman",
+      "source": "IKL"
+    },
+    "7": {
+      "hero_id": 112,
+      "hero_name": "Luban No7",
+      "kpl_zh_name": "鲁班七号",
+      "role": "Farm Lane",
+      "hero_type": "Marksman",
+      "source": "IKL"
+    },
+    "8": {
+      "hero_id": 113,
+      "hero_name": "Zhuangzi",
+      "kpl_zh_name": "庄周",
+      "role": "Roamer",
+      "hero_type": "Support",
+      "source": "IKL"
+    },
+    "9": {
+      "hero_id": 114,
+      "hero_name": "Liu Shan",
+      "kpl_zh_name": "刘禅",
+      "role": "Roamer",
+      "hero_type": "Support",
+      "source": "IKL"
+    },
+    "10": {
+      "hero_id": 115,
+      "hero_name": "Gao",
+      "kpl_zh_name": "高渐离",
+      "role": "Mid Lane",
+      "hero_type": "Mage",
+      "source": "IKL"
+    },
+    "11": {
+      "hero_id": 116,
+      "hero_name": "Arke",
+      "kpl_zh_name": "阿轲",
+      "role": "Jungler",
+      "hero_type": "Assasin",
+      "source": "IKL"
+    },
+    "12": {
+      "hero_id": 117,
+      "hero_name": "Wuyan",
+      "kpl_zh_name": "钟无艳",
+      "role": "Clash Lane",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "13": {
+      "hero_id": 118,
+      "hero_name": "Sun Bin",
+      "kpl_zh_name": "孙膑",
+      "role": "Roamer",
+      "hero_type": "Support",
+      "source": "IKL"
+    },
+    "14": {
+      "hero_id": 119,
+      "hero_name": "Dr Bian",
+      "kpl_zh_name": "扁鹊",
+      "role": "Mid Lane",
+      "hero_type": "Mage",
+      "source": "IKL"
+    },
+    "15": {
+      "hero_id": 120,
+      "hero_name": "Bai Qi",
+      "kpl_zh_name": "白起",
+      "role": "Clash Lane",
+      "hero_type": "Tank",
+      "source": "IKL"
+    },
+    "16": {
+      "hero_id": 121,
+      "hero_name": "Mi Yue",
+      "kpl_zh_name": "芈月",
+      "role": "Clash Lane",
+      "hero_type": "Mage",
+      "source": "IKL"
+    },
+    "17": {
+      "hero_id": 123,
+      "hero_name": "Lu Bu",
+      "kpl_zh_name": "吕布",
+      "role": "Clash Lane",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "18": {
+      "hero_id": 124,
+      "hero_name": "Zhou Yu",
+      "kpl_zh_name": "周瑜",
+      "role": "Mid Lane",
+      "hero_type": "Mage",
+      "source": "IKL"
+    },
+    "19": {
+      "hero_id": 125,
+      "hero_name": "Yuan Ge",
+      "kpl_zh_name": "元歌",
+      "role": "Clash Lane",
+      "hero_type": "Assasin",
+      "source": "IKL"
+    },
+    "20": {
+      "hero_id": 126,
+      "hero_name": "Dun",
+      "kpl_zh_name": "夏侯惇",
+      "role": "Clash Lane",
+      "hero_type": "Tank",
+      "source": "IKL"
+    },
+    "21": {
+      "hero_id": 127,
+      "hero_name": "Lady Zhen",
+      "kpl_zh_name": "甄姬",
+      "role": "Mid Lane",
+      "hero_type": "Mage",
+      "source": "IKL"
+    },
+    "22": {
+      "hero_id": 128,
+      "hero_name": "Fatih",
+      "kpl_zh_name": "曹操",
+      "role": "Clash Lane",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "23": {
+      "hero_id": 129,
+      "hero_name": "Dian Wei",
+      "kpl_zh_name": "典韦",
+      "role": "Jungler",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "24": {
+      "hero_id": 130,
+      "hero_name": "Musashi",
+      "kpl_zh_name": "宫本武藏",
+      "role": "Jungler",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "25": {
+      "hero_id": 131,
+      "hero_name": "Li Bai",
+      "kpl_zh_name": "李白",
+      "role": "Jungler",
+      "hero_type": "Assasin",
+      "source": "IKL"
+    },
+    "26": {
+      "hero_id": 132,
+      "hero_name": "Marco Polo",
+      "kpl_zh_name": "马可波罗",
+      "role": "Farm Lane",
+      "hero_type": "Marksman",
+      "source": "IKL"
+    },
+    "27": {
+      "hero_id": 133,
+      "hero_name": "Di Renjie",
+      "kpl_zh_name": "狄仁杰",
+      "role": "Farm Lane",
+      "hero_type": "Marksman",
+      "source": "IKL"
+    },
+    "28": {
+      "hero_id": 134,
+      "hero_name": "Dharma",
+      "kpl_zh_name": "达摩",
+      "role": "Clash Lane",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "29": {
+      "hero_id": 135,
+      "hero_name": "Xiang Yu",
+      "kpl_zh_name": "项羽",
+      "role": "Clash Lane",
+      "hero_type": "Tank",
+      "source": "IKL"
+    },
+    "30": {
+      "hero_id": 136,
+      "hero_name": "Wu Zetian",
+      "kpl_zh_name": "武则天",
+      "role": "Unknown",
+      "hero_type": "Unknown",
+      "source": "KPL_only"
+    },
+    "31": {
+      "hero_id": 137,
+      "hero_name": "Sima Yi",
+      "kpl_zh_name": "司马懿",
+      "role": "Jungler",
+      "hero_type": "Assasin",
+      "source": "IKL"
+    },
+    "32": {
+      "hero_id": 138,
+      "hero_name": "Wang Wei",
+      "kpl_zh_name": "王维",
+      "role": "Unknown",
+      "hero_type": "Unknown",
+      "source": "KPL_only"
+    },
+    "33": {
+      "hero_id": 139,
+      "hero_name": "Fuzi",
+      "kpl_zh_name": "老夫子",
+      "role": "Clash Lane",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "34": {
+      "hero_id": 140,
+      "hero_name": "Guan Yu",
+      "kpl_zh_name": "关羽",
+      "role": "Clash Lane",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "35": {
+      "hero_id": 141,
+      "hero_name": "Diaochan",
+      "kpl_zh_name": "貂蝉",
+      "role": "Mid Lane",
+      "hero_type": "Mage",
+      "source": "IKL"
+    },
+    "36": {
+      "hero_id": 142,
+      "hero_name": "Angela",
+      "kpl_zh_name": "安琪拉",
+      "role": "Mid Lane",
+      "hero_type": "Mage",
+      "source": "IKL"
+    },
+    "37": {
+      "hero_id": 144,
+      "hero_name": "Cheng Yaojin",
+      "kpl_zh_name": "程咬金",
+      "role": "Unknown",
+      "hero_type": "Unknown",
+      "source": "KPL_only"
+    },
+    "38": {
+      "hero_id": 146,
+      "hero_name": "Luna",
+      "kpl_zh_name": "露娜",
+      "role": "Jungler",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "39": {
+      "hero_id": 148,
+      "hero_name": "Ziya",
+      "kpl_zh_name": "姜子牙",
+      "role": "Mid Lane",
+      "hero_type": "Mage",
+      "source": "IKL"
+    },
+    "40": {
+      "hero_id": 149,
+      "hero_name": "Liu Bang",
+      "kpl_zh_name": "刘邦",
+      "role": "Clash Lane",
+      "hero_type": "Tank",
+      "source": "IKL"
+    },
+    "41": {
+      "hero_id": 150,
+      "hero_name": "Han Xin",
+      "kpl_zh_name": "韩信",
+      "role": "Jungler",
+      "hero_type": "Assasin",
+      "source": "IKL"
+    },
+    "42": {
+      "hero_id": 151,
+      "hero_name": "Sun Quan",
+      "kpl_zh_name": "孙权",
+      "role": "Unknown",
+      "hero_type": "Unknown",
+      "source": "KPL_only"
+    },
+    "43": {
+      "hero_id": 152,
+      "hero_name": "Wang Zhaojun",
+      "kpl_zh_name": "王昭君",
+      "role": "Mid Lane",
+      "hero_type": "Mage",
+      "source": "IKL"
+    },
+    "44": {
+      "hero_id": 153,
+      "hero_name": "Gao Changgong",
+      "kpl_zh_name": "兰陵王",
+      "role": "Jungler",
+      "hero_type": "Assasin",
+      "source": "IKL"
+    },
+    "45": {
+      "hero_id": 154,
+      "hero_name": "Mulan",
+      "kpl_zh_name": "花木兰",
+      "role": "Clash Lane",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "46": {
+      "hero_id": 155,
+      "hero_name": "Erin",
+      "kpl_zh_name": "艾琳",
+      "role": "Farm Lane",
+      "hero_type": "Marksman",
+      "source": "IKL"
+    },
+    "47": {
+      "hero_id": 156,
+      "hero_name": "Liang",
+      "kpl_zh_name": "张良",
+      "role": "Mid Lane",
+      "hero_type": "Mage",
+      "source": "IKL"
+    },
+    "48": {
+      "hero_id": 157,
+      "hero_name": "Mai Shiranui",
+      "kpl_zh_name": "不知火舞",
+      "role": "Mid Lane",
+      "hero_type": "Assasin",
+      "source": "IKL"
+    },
+    "49": {
+      "hero_id": 159,
+      "hero_name": "Dolia",
+      "kpl_zh_name": "朵莉亚",
+      "role": "Roamer",
+      "hero_type": "Support",
+      "source": "IKL"
+    },
+    "50": {
+      "hero_id": 162,
+      "hero_name": "Nakoruru",
+      "kpl_zh_name": "娜可露露",
+      "role": "Jungler",
+      "hero_type": "Assasin",
+      "source": "IKL"
+    },
+    "51": {
+      "hero_id": 163,
+      "hero_name": "Ukyo Tachibana",
+      "kpl_zh_name": "橘右京",
+      "role": "Jungler",
+      "hero_type": "Assasin",
+      "source": "IKL"
+    },
+    "52": {
+      "hero_id": 166,
+      "hero_name": "Arthur",
+      "kpl_zh_name": "亚瑟",
+      "role": "Clash Lane",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "53": {
+      "hero_id": 167,
+      "hero_name": "Wukong",
+      "kpl_zh_name": "孙悟空",
+      "role": "Jungler",
+      "hero_type": "Assasin",
+      "source": "IKL"
+    },
+    "54": {
+      "hero_id": 168,
+      "hero_name": "Lapulapu",
+      "kpl_zh_name": "牛魔",
+      "role": "Roamer",
+      "hero_type": "Support",
+      "source": "IKL"
+    },
+    "55": {
+      "hero_id": 169,
+      "hero_name": "Hou Yi",
+      "kpl_zh_name": "后羿",
+      "role": "Farm Lane",
+      "hero_type": "Marksman",
+      "source": "IKL"
+    },
+    "56": {
+      "hero_id": 170,
+      "hero_name": "Liu Bei",
+      "kpl_zh_name": "刘备",
+      "role": "Jungler",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "57": {
+      "hero_id": 171,
+      "hero_name": "Zhang Fei",
+      "kpl_zh_name": "张飞",
+      "role": "Roamer",
+      "hero_type": "Support",
+      "source": "IKL"
+    },
+    "58": {
+      "hero_id": 172,
+      "hero_name": "Chicha",
+      "kpl_zh_name": "蚩奼",
+      "role": "Clash Lane",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "59": {
+      "hero_id": 173,
+      "hero_name": "Fang",
+      "kpl_zh_name": "李元芳",
+      "role": "Farm Lane",
+      "hero_type": "Marksman",
+      "source": "IKL"
+    },
+    "60": {
+      "hero_id": 174,
+      "hero_name": "Consort Yu",
+      "kpl_zh_name": "虞姬",
+      "role": "Farm Lane",
+      "hero_type": "Marksman",
+      "source": "IKL"
+    },
+    "61": {
+      "hero_id": 175,
+      "hero_name": "Kui",
+      "kpl_zh_name": "钟馗",
+      "role": "Roamer",
+      "hero_type": "Support",
+      "source": "IKL"
+    },
+    "62": {
+      "hero_id": 176,
+      "hero_name": "Yuhuan",
+      "kpl_zh_name": "杨玉环",
+      "role": "Mid Lane",
+      "hero_type": "Mage",
+      "source": "IKL"
+    },
+    "63": {
+      "hero_id": 177,
+      "hero_name": "Chano",
+      "kpl_zh_name": "苍",
+      "role": "Farm Lane",
+      "hero_type": "Marksman",
+      "source": "IKL"
+    },
+    "64": {
+      "hero_id": 178,
+      "hero_name": "Yang Jiang",
+      "kpl_zh_name": "杨戬",
+      "role": "Clash Lane",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "65": {
+      "hero_id": 179,
+      "hero_name": "Nuwa",
+      "kpl_zh_name": "女娲",
+      "role": "Mid Lane",
+      "hero_type": "Mage",
+      "source": "IKL"
+    },
+    "66": {
+      "hero_id": 180,
+      "hero_name": "Nezha",
+      "kpl_zh_name": "哪吒",
+      "role": "Clash Lane",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "67": {
+      "hero_id": 182,
+      "hero_name": "Gan And Mo",
+      "kpl_zh_name": "干将莫邪",
+      "role": "Mid Lane",
+      "hero_type": "Mage",
+      "source": "IKL"
+    },
+    "68": {
+      "hero_id": 183,
+      "hero_name": "Athena",
+      "kpl_zh_name": "雅典娜",
+      "role": "Jungler",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "69": {
+      "hero_id": 184,
+      "hero_name": "Cai Yan",
+      "kpl_zh_name": "蔡文姬",
+      "role": "Roamer",
+      "hero_type": "Support",
+      "source": "IKL"
+    },
+    "70": {
+      "hero_id": 186,
+      "hero_name": "Taiyi Zhenren",
+      "kpl_zh_name": "太乙真人",
+      "role": "Unknown",
+      "hero_type": "Unknown",
+      "source": "KPL_only"
+    },
+    "71": {
+      "hero_id": 187,
+      "hero_name": "Donghuang",
+      "kpl_zh_name": "东皇太一",
+      "role": "Roamer",
+      "hero_type": "Support",
+      "source": "IKL"
+    },
+    "72": {
+      "hero_id": 188,
+      "hero_name": "Da Yu",
+      "kpl_zh_name": "大禹",
+      "role": "Unknown",
+      "hero_type": "Unknown",
+      "source": "KPL_only"
+    },
+    "73": {
+      "hero_id": 189,
+      "hero_name": "Guiguzi",
+      "kpl_zh_name": "鬼谷子",
+      "role": "Roamer",
+      "hero_type": "Support",
+      "source": "IKL"
+    },
+    "74": {
+      "hero_id": 190,
+      "hero_name": "Kongming",
+      "kpl_zh_name": "诸葛亮",
+      "role": "Mid Lane",
+      "hero_type": "Mage",
+      "source": "IKL"
+    },
+    "75": {
+      "hero_id": 191,
+      "hero_name": "Da Qiao",
+      "kpl_zh_name": "大乔",
+      "role": "Roamer",
+      "hero_type": "Support",
+      "source": "IKL"
+    },
+    "76": {
+      "hero_id": 192,
+      "hero_name": "Huang Zhong",
+      "kpl_zh_name": "黄忠",
+      "role": "Farm Lane",
+      "hero_type": "Marksman",
+      "source": "IKL"
+    },
+    "77": {
+      "hero_id": 193,
+      "hero_name": "Kaizer",
+      "kpl_zh_name": "铠",
+      "role": "Clash Lane",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "78": {
+      "hero_id": 194,
+      "hero_name": "Su Lie",
+      "kpl_zh_name": "苏烈",
+      "role": "Unknown",
+      "hero_type": "Unknown",
+      "source": "KPL_only"
+    },
+    "79": {
+      "hero_id": 195,
+      "hero_name": "Xuance",
+      "kpl_zh_name": "百里玄策",
+      "role": "Jungler",
+      "hero_type": "Assasin",
+      "source": "IKL"
+    },
+    "80": {
+      "hero_id": 196,
+      "hero_name": "Shouyue",
+      "kpl_zh_name": "百里守约",
+      "role": "Farm Lane",
+      "hero_type": "Marksman",
+      "source": "IKL"
+    },
+    "81": {
+      "hero_id": 197,
+      "hero_name": "Yixing",
+      "kpl_zh_name": "弈星",
+      "role": "Mid Lane",
+      "hero_type": "Mage",
+      "source": "IKL"
+    },
+    "82": {
+      "hero_id": 198,
+      "hero_name": "Menki",
+      "kpl_zh_name": "梦奇",
+      "role": "Jungler",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "83": {
+      "hero_id": 199,
+      "hero_name": "Arli",
+      "kpl_zh_name": "公孙离",
+      "role": "Farm Lane",
+      "hero_type": "Marksman",
+      "source": "IKL"
+    },
+    "84": {
+      "hero_id": 312,
+      "hero_name": "Shen Mengxi",
+      "kpl_zh_name": "沈梦溪",
+      "role": "Unknown",
+      "hero_type": "Unknown",
+      "source": "KPL_only"
+    },
+    "85": {
+      "hero_id": 501,
+      "hero_name": "Ming",
+      "kpl_zh_name": "明世隐",
+      "role": "Roamer",
+      "hero_type": "Support",
+      "source": "IKL"
+    },
+    "86": {
+      "hero_id": 502,
+      "hero_name": "Pei",
+      "kpl_zh_name": "裴擒虎",
+      "role": "Jungler",
+      "hero_type": "Assasin",
+      "source": "IKL"
+    },
+    "87": {
+      "hero_id": 503,
+      "hero_name": "Biron",
+      "kpl_zh_name": "狂铁",
+      "role": "Clash Lane",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "88": {
+      "hero_id": 504,
+      "hero_name": "Milady",
+      "kpl_zh_name": "米莱狄",
+      "role": "Mid Lane",
+      "hero_type": "Mage",
+      "source": "IKL"
+    },
+    "89": {
+      "hero_id": 505,
+      "hero_name": "Yaria",
+      "kpl_zh_name": "瑶",
+      "role": "Roamer",
+      "hero_type": "Support",
+      "source": "IKL"
+    },
+    "90": {
+      "hero_id": 506,
+      "hero_name": "Cirrus",
+      "kpl_zh_name": "云中君",
+      "role": "Jungler",
+      "hero_type": "Assasin",
+      "source": "IKL"
+    },
+    "91": {
+      "hero_id": 507,
+      "hero_name": "Li Xin",
+      "kpl_zh_name": "李信",
+      "role": "Clash Lane",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "92": {
+      "hero_id": 508,
+      "hero_name": "Garo",
+      "kpl_zh_name": "伽罗",
+      "role": "Farm Lane",
+      "hero_type": "Marksman",
+      "source": "IKL"
+    },
+    "93": {
+      "hero_id": 509,
+      "hero_name": "Dunshan",
+      "kpl_zh_name": "盾山",
+      "role": "Unknown",
+      "hero_type": "Unknown",
+      "source": "KPL_only"
+    },
+    "94": {
+      "hero_id": 510,
+      "hero_name": "Sun Ce",
+      "kpl_zh_name": "孙策",
+      "role": "Clash Lane",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "95": {
+      "hero_id": 511,
+      "hero_name": "Zhu Bajie",
+      "kpl_zh_name": "猪八戒",
+      "role": "Unknown",
+      "hero_type": "Unknown",
+      "source": "KPL_only"
+    },
+    "96": {
+      "hero_id": 513,
+      "hero_name": "Shangguan",
+      "kpl_zh_name": "上官婉儿",
+      "role": "Mid Lane",
+      "hero_type": "Mage",
+      "source": "IKL"
+    },
+    "97": {
+      "hero_id": 514,
+      "hero_name": "Allain",
+      "kpl_zh_name": "亚连",
+      "role": "Clash Lane",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "98": {
+      "hero_id": 515,
+      "hero_name": "Chang'e",
+      "kpl_zh_name": "嫦娥",
+      "role": "Unknown",
+      "hero_type": "Unknown",
+      "source": "KPL_only"
+    },
+    "99": {
+      "hero_id": 517,
+      "hero_name": "Augran",
+      "kpl_zh_name": "大司命",
+      "role": "Jungler",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "100": {
+      "hero_id": 518,
+      "hero_name": "Ma Chao",
+      "kpl_zh_name": "马超",
+      "role": "Unknown",
+      "hero_type": "Unknown",
+      "source": "KPL_only"
+    },
+    "101": {
+      "hero_id": 519,
+      "hero_name": "Ao Yin",
+      "kpl_zh_name": "敖隐",
+      "role": "Farm Lane",
+      "hero_type": "Marksman",
+      "source": "IKL"
+    },
+    "102": {
+      "hero_id": 521,
+      "hero_name": "Haya",
+      "kpl_zh_name": "海月",
+      "role": "Mid Lane",
+      "hero_type": "Mage",
+      "source": "IKL"
+    },
+    "103": {
+      "hero_id": 522,
+      "hero_name": "Yao",
+      "kpl_zh_name": "曜",
+      "role": "Jungler",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "104": {
+      "hero_id": 523,
+      "hero_name": "Shi",
+      "kpl_zh_name": "西施",
+      "role": "Mid Lane",
+      "hero_type": "Mage",
+      "source": "IKL"
+    },
+    "105": {
+      "hero_id": 524,
+      "hero_name": "Meng Ya",
+      "kpl_zh_name": "蒙犽",
+      "role": "Farm Lane",
+      "hero_type": "Marksman",
+      "source": "IKL"
+    },
+    "106": {
+      "hero_id": 525,
+      "hero_name": "Master Luban",
+      "kpl_zh_name": "鲁班大师",
+      "role": "Unknown",
+      "hero_type": "Unknown",
+      "source": "KPL_only"
+    },
+    "107": {
+      "hero_id": 527,
+      "hero_name": "Meng Tian",
+      "kpl_zh_name": "蒙恬",
+      "role": "Unknown",
+      "hero_type": "Unknown",
+      "source": "KPL_only"
+    },
+    "108": {
+      "hero_id": 528,
+      "hero_name": "Lam",
+      "kpl_zh_name": "澜",
+      "role": "Jungler",
+      "hero_type": "Assasin",
+      "source": "IKL"
+    },
+    "109": {
+      "hero_id": 529,
+      "hero_name": "Pangu",
+      "kpl_zh_name": "盘古",
+      "role": "Unknown",
+      "hero_type": "Unknown",
+      "source": "KPL_only"
+    },
+    "110": {
+      "hero_id": 531,
+      "hero_name": "Jing",
+      "kpl_zh_name": "镜",
+      "role": "Jungler",
+      "hero_type": "Assasin",
+      "source": "IKL"
+    },
+    "111": {
+      "hero_id": 533,
+      "hero_name": "Agudo",
+      "kpl_zh_name": "阿古朵",
+      "role": "Jungler",
+      "hero_type": "Marksman",
+      "source": "IKL"
+    },
+    "112": {
+      "hero_id": 534,
+      "hero_name": "Sakeer",
+      "kpl_zh_name": "桑启",
+      "role": "Roamer",
+      "hero_type": "Support",
+      "source": "IKL"
+    },
+    "113": {
+      "hero_id": 536,
+      "hero_name": "Charlotte",
+      "kpl_zh_name": "夏洛特",
+      "role": "Clash Lane",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "114": {
+      "hero_id": 537,
+      "hero_name": "Devara",
+      "kpl_zh_name": "司空震",
+      "role": "Clash Lane",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "115": {
+      "hero_id": 538,
+      "hero_name": "Ying",
+      "kpl_zh_name": "云缨",
+      "role": "Jungler",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "116": {
+      "hero_id": 540,
+      "hero_name": "Jin Chan",
+      "kpl_zh_name": "金蝉",
+      "role": "Unknown",
+      "hero_type": "Unknown",
+      "source": "KPL_only"
+    },
+    "117": {
+      "hero_id": 542,
+      "hero_name": "Feyd",
+      "kpl_zh_name": "暃",
+      "role": "Jungler",
+      "hero_type": "Assasin",
+      "source": "IKL"
+    },
+    "118": {
+      "hero_id": 544,
+      "hero_name": "Zhao Huaizhen",
+      "kpl_zh_name": "赵怀真",
+      "role": "Unknown",
+      "hero_type": "Unknown",
+      "source": "KPL_only"
+    },
+    "119": {
+      "hero_id": 545,
+      "hero_name": "Alessio",
+      "kpl_zh_name": "莱西奥",
+      "role": "Farm Lane",
+      "hero_type": "Marksman",
+      "source": "IKL"
+    },
+    "120": {
+      "hero_id": 547,
+      "hero_name": "Luara",
+      "kpl_zh_name": "卢雅那",
+      "role": "Farm Lane",
+      "hero_type": "Marksman",
+      "source": "IKL"
+    },
+    "121": {
+      "hero_id": 548,
+      "hero_name": "Ge Ya",
+      "kpl_zh_name": "戈娅",
+      "role": "Unknown",
+      "hero_type": "Unknown",
+      "source": "KPL_only"
+    },
+    "122": {
+      "hero_id": 549,
+      "hero_name": "Xinmo Liu'er",
+      "kpl_zh_name": "心魔六耳",
+      "role": "Unknown",
+      "hero_type": "Unknown",
+      "source": "KPL_only"
+    },
+    "123": {
+      "hero_id": 550,
+      "hero_name": "Kong Kong'er",
+      "kpl_zh_name": "空空儿",
+      "role": "Unknown",
+      "hero_type": "Unknown",
+      "source": "KPL_only"
+    },
+    "124": {
+      "hero_id": 558,
+      "hero_name": "Umbrosa",
+      "kpl_zh_name": "影",
+      "role": "Clash Lane",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "125": {
+      "hero_id": 563,
+      "hero_name": "Heino",
+      "kpl_zh_name": "海诺",
+      "role": "Mid Lane",
+      "hero_type": "Mage",
+      "source": "IKL"
+    },
+    "126": {
+      "hero_id": 564,
+      "hero_name": "Mayene",
+      "kpl_zh_name": "姬小满",
+      "role": "Clash Lane",
+      "hero_type": "Fighter",
+      "source": "IKL"
+    },
+    "127": {
+      "hero_id": 577,
+      "hero_name": "Dyadia",
+      "kpl_zh_name": "少司缘",
+      "role": "Roamer",
+      "hero_type": "Support",
+      "source": "IKL"
+    },
+    "128": {
+      "hero_id": 581,
+      "hero_name": "Flowborn Tank",
+      "kpl_zh_name": "元流之子(坦克)",
+      "role": "Clash Lane",
+      "hero_type": "Tank",
+      "source": "IKL"
+    },
+    "129": {
+      "hero_id": 582,
+      "hero_name": "Flowborn Mage",
+      "kpl_zh_name": "元流之子(法师)",
+      "role": "Mid Lane",
+      "hero_type": "Mage",
+      "source": "IKL"
+    },
+    "130": {
+      "hero_id": 583,
+      "hero_name": "Flowborn (Assassin)",
+      "kpl_zh_name": "元流之子(刺客)",
+      "role": "Unknown",
+      "hero_type": "Unknown",
+      "source": "KPL_only"
+    },
+    "131": {
+      "hero_id": 584,
+      "hero_name": "Flowborn Marksman",
+      "kpl_zh_name": "元流之子(射手)",
+      "role": "Farm Lane",
+      "hero_type": "Marksman",
+      "source": "IKL"
+    },
+    "132": {
+      "hero_id": 585,
+      "hero_name": "Flowborn (Support)",
+      "kpl_zh_name": "元流之子(辅助)",
+      "role": "Unknown",
+      "hero_type": "Unknown",
+      "source": "KPL_only"
+    }
+  }
+}
