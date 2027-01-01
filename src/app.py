@@ -499,9 +499,10 @@ def _ensure_model_bundle(bundle_path: Path) -> Path | None:
         return None
 
 
-@st.cache_resource(show_spinner="Loading PickCraft ML champion ensemble (first cloud boot downloads ~213 MB)...")
+@st.cache_resource(show_spinner="Loading PickCraft ML ensemble & hero registry...")
 def load_assets():
-    bundle_path = resolve_path("models/enriched_ensemble.joblib")
+    full_path = resolve_path("models/enriched_ensemble.joblib")
+    cloud_path = resolve_path("models/cloud_ensemble.joblib")
     hero_map_path = resolve_path("data/processed/hero_map.json")
     ab_path = resolve_path("results/ablation_improvement.csv")
     role_path = resolve_path("results/role_prediction_boosted.csv")
@@ -509,8 +510,18 @@ def load_assets():
     with open(hero_map_path, "r", encoding="utf-8") as f:
         hero_map = json.load(f)
 
-    ready_path = _ensure_model_bundle(bundle_path)
-    bundle = joblib.load(ready_path) if ready_path is not None else None
+    # On Streamlit Community Cloud (1 GB RAM), load the 10.2 MB LogReg + 3xMLP bundle
+    # to avoid OOM from the 200-tree Random Forest (~2.78M nodes). Locally, prefer full bundle.
+    on_cloud = Path("/mount/src").exists() or os.environ.get("PICKCRAFT_CLOUD_SLIM") == "1"
+    bundle = None
+    if not on_cloud and full_path.exists() and full_path.stat().st_size > 1_000_000:
+        bundle = joblib.load(full_path)
+    elif cloud_path.exists() and cloud_path.stat().st_size > 100_000:
+        bundle = joblib.load(cloud_path)
+    else:
+        ready_path = _ensure_model_bundle(full_path)
+        bundle = joblib.load(ready_path) if ready_path is not None else None
+
     ab_df = pd.read_csv(ab_path) if ab_path.exists() else None
     role_df = pd.read_csv(role_path) if role_path.exists() else None
     return bundle, hero_map, ab_df, role_df
@@ -602,22 +613,26 @@ def predict_probs(bundle: Dict, X_row: np.ndarray, model_choice: str) -> np.ndar
     def _p(clf, X_in):
         return align_proba_to_all_classes(clf.predict_proba(X_in), clf.classes_, n_heroes)
 
-    if model_choice == "V2 Soft Ensemble (Champion)":
+    if model_choice in ("V2 Soft Ensemble (Champion)", "Cloud Soft Ensemble (LogReg + 3×MLP)"):
         w = bundle["weights"]
-        return (
+        probs = (
             w["mlp2"] * _p(bundle["mlp2"], X_s)
             + w["mlp3"] * _p(bundle["mlp3"], X_s)
             + w["mlp1"] * _p(bundle["mlp1"], X_s)
             + w["lr"] * _p(bundle["lr"], X_s)
-            + w["rf"] * _p(bundle["rf"], X_row)
         )
+        if bundle.get("rf") is not None and w.get("rf", 0.0) > 0:
+            probs = probs + w["rf"] * _p(bundle["rf"], X_row)
+        return probs
     if model_choice == "Logistic Regression (alpha=1.0)":
         return _p(bundle["lr"], X_s)
     if model_choice == "MLP-Wide (512, 256)":
         return _p(bundle["mlp2"], X_s)
     if model_choice == "MLP (256, 128)":
         return _p(bundle["mlp1"], X_s)
-    return _p(bundle["rf"], X_row)
+    if bundle.get("rf") is not None:
+        return _p(bundle["rf"], X_row)
+    return _p(bundle["mlp2"], X_s)
 
 
 def apply_preset(bans: List[str], allies: List[str], enemies: List[str], side: str, year: int) -> None:
@@ -719,16 +734,18 @@ def main() -> None:
     # Sidebar controls + clean info cards
     with st.sidebar:
         st.markdown("### ⚙️ Draft Settings")
-        model_choice = st.selectbox(
-            "Prediction Model",
-            [
-                "V2 Soft Ensemble (Champion)",
-                "Logistic Regression (alpha=1.0)",
-                "MLP-Wide (512, 256)",
-                "MLP (256, 128)",
-                "Random Forest (200 trees)",
-            ],
-        )
+        has_rf = bundle.get("rf") is not None
+        model_options = [
+            "V2 Soft Ensemble (Champion)" if has_rf else "Cloud Soft Ensemble (LogReg + 3×MLP)",
+            "Logistic Regression (alpha=1.0)",
+            "MLP-Wide (512, 256)",
+            "MLP (256, 128)",
+        ]
+        if has_rf:
+            model_options.append("Random Forest (200 trees)")
+        model_choice = st.selectbox("Prediction Model", model_options)
+        if not has_rf:
+            st.caption("Cloud mode (1 GB RAM) runs LogReg + 3×MLP (10.2 MB). Full 200-tree RF runs locally.")
         side = st.radio("Your Team Side", ["Blue", "Red"], horizontal=True, key="side")
         year = st.selectbox("Meta Year / Patch Era", years_desc, key="year")
         top_k = st.slider("Recommendations (Top-K)", min_value=3, max_value=12, value=5)

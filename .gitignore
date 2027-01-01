@@ -24,6 +24,7 @@ models/*.pkl
 *.joblib
 *.pkl
 *.npz
+!models/cloud_ensemble.joblib
 
 # Large processed datasets (reproducible via src/preprocess.py)
 data/processed/*.parquet
