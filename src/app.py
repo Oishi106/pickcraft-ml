@@ -86,16 +86,16 @@ CUSTOM_CSS = """
     max-width: 1220px;
   }
 
-  /* Warm Espresso Hero Banner */
+  /* Warm Chestnut-Terracotta Hero Banner (rich & colorful, softer than deep espresso) */
   .hero-banner {
     background:
-      radial-gradient(circle at 88% 20%, rgba(194, 101, 59, 0.24), transparent 48%),
-      linear-gradient(125deg, #27221e 0%, #3d322a 100%);
-    border: 1px solid #4a3d33;
+      radial-gradient(circle at 88% 20%, rgba(243, 179, 145, 0.22), transparent 46%),
+      linear-gradient(125deg, #4b3d33 0%, #6b4c3b 52%, #8f5338 100%);
+    border: 1px solid #7d5b47;
     border-radius: 16px;
     padding: 22px 28px;
     margin-bottom: 18px;
-    box-shadow: 0 10px 28px rgba(39, 34, 30, 0.18);
+    box-shadow: 0 10px 24px rgba(75, 61, 51, 0.18);
   }
 
   .hero-eyebrow {
@@ -104,9 +104,9 @@ CUSTOM_CSS = """
     font-weight: 600;
     letter-spacing: 0.9px;
     text-transform: uppercase;
-    color: #f3b391;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(243, 179, 145, 0.32);
+    color: #ffe3d1;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 227, 209, 0.34);
     padding: 3.5px 11px;
     border-radius: 999px;
     margin-bottom: 10px;
@@ -115,19 +115,19 @@ CUSTOM_CSS = """
   .hero-title {
     font-size: 2.02rem;
     font-weight: 800;
-    color: #faf7f2;
+    color: #fffaf5;
     margin: 0 0 6px 0;
     letter-spacing: -0.025em;
     line-height: 1.15;
   }
 
   .hero-title span {
-    color: #f3b391;
+    color: #ffd7bf;
   }
 
   .hero-sub {
     font-size: 0.90rem;
-    color: #d6cabd;
+    color: #f0e3d6;
     margin: 0;
   }
 
@@ -141,9 +141,9 @@ CUSTOM_CSS = """
   .hero-chip {
     font-size: 0.75rem;
     font-weight: 500;
-    color: #ede6dc;
-    background: rgba(255, 255, 255, 0.10);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #faf1e8;
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.22);
     padding: 4px 11px;
     border-radius: 8px;
   }
@@ -744,8 +744,6 @@ def main() -> None:
         if has_rf:
             model_options.append("Random Forest (200 trees)")
         model_choice = st.selectbox("Prediction Model", model_options)
-        if not has_rf:
-            st.caption("Cloud mode (1 GB RAM) runs LogReg + 3×MLP (10.2 MB). Full 200-tree RF runs locally.")
         side = st.radio("Your Team Side", ["Blue", "Red"], horizontal=True, key="side")
         year = st.selectbox("Meta Year / Patch Era", years_desc, key="year")
         top_k = st.slider("Recommendations (Top-K)", min_value=3, max_value=12, value=5)
