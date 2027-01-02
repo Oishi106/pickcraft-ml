@@ -4,7 +4,8 @@
 
 CSE 3812: Artificial Intelligence Laboratory — Fall 2026 (Section F)  
 Course Instructor: Md. Tamim Iqbal  
-Repository: https://github.com/Oishi106/pickcraft-ml
+Repository: https://github.com/Oishi106/pickcraft-ml  
+Live Web Demo (24/7): https://pickcraft-ml.streamlit.app
 
 ---
 
@@ -48,12 +49,16 @@ Following the course rule (`modelname_studentID`), each member owns a dedicated 
 
 ```text
 pickcraft-ml/
+├── .streamlit/
+│   └── config.toml           # Warm Alabaster theme & Streamlit settings
 ├── configs/
 │   └── default.yaml          # Game-agnostic pipeline configuration
 ├── data/
 │   ├── raw/                  # Real public esports draft CSV datasets
 │   └── processed/            # Leak-free train/test splits & hero_map.json
-├── models/                   # Saved trained model binaries (gitignored)
+├── models/
+│   ├── cloud_ensemble.joblib # 10.18 MB cloud bundle (LogReg + 3×MLP for 24/7 demo)
+│   └── *.joblib              # Full local model binaries (gitignored; v1.0 Release)
 ├── results/                  # Comparison CSVs, plots, confusion matrices
 ├── src/
 │   ├── utils.py              # Shared data loader, metrics, config helpers
@@ -66,6 +71,8 @@ pickcraft-ml/
 │   │   └── mlp.py            # MLP Neural Network
 │   ├── evaluate.py           # Unified comparison, plots & confusion matrices
 │   └── app.py                # Interactive Streamlit draft predictor UI
+├── tests/
+│   └── test_pipeline.py      # Automated pipeline integrity tests
 ├── requirements.txt
 └── README.md
 ```
@@ -92,11 +99,14 @@ Run automated pipeline integrity tests:
 python tests/test_pipeline.py
 ```
 
-Launch the interactive **Streamlit Live Draft Predictor**:
+Launch the interactive **Streamlit Live Draft Predictor** locally (uses full `213 MB` V2 Soft Ensemble including 200-tree Random Forest):
 
 ```bash
 streamlit run src/app.py
 ```
+
+Or try the **24/7 Cloud Demo** directly in your browser (no setup required): https://pickcraft-ml.streamlit.app  
+*(Note: To stay comfortably within Streamlit Community Cloud's 1 GB free-tier RAM limit, the hosted app loads `models/cloud_ensemble.joblib` — a `10.18 MB` `LogReg + 3×MLP` ensemble. Running locally automatically uses the full `213 MB` bundle with the 200-tree Random Forest.)*
 
 ---
 
@@ -161,5 +171,7 @@ streamlit run src/app.py
 
 ## 8. Links
 
+- **Live Web Demo (24/7 Streamlit Cloud):** https://pickcraft-ml.streamlit.app
+- **Full Model Bundle Release (`v1.0`, `213 MB`):** https://github.com/Oishi106/pickcraft-ml/releases/tag/v1.0
 - **Project Report (PDF):** *Pending*
 - **Demonstration Video (3–5 min):** *Pending*
